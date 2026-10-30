@@ -8,55 +8,57 @@ const kartaFarby = {
 ---
 
 <section>
-  <div
-    class="mx-auto flex max-w-[75rem] flex-col items-center gap-[1.75rem] px-4 py-[1.6875rem] md:h-[54.75rem] md:flex-row md:items-start md:justify-center md:gap-[7.3125rem] md:px-0 md:pt-[2.125rem] md:pb-0"
-  >
+  <div class="mx-auto flex max-w-[75rem] flex-col gap-[2rem] px-4 py-[2rem] md:gap-[2.5rem] md:py-[3rem]">
     {
-      ponuky.map((ponuka) => (
-        <div class="w-full max-w-[19.3125rem] md:relative md:h-[47.6875rem] md:w-[22.5rem] md:max-w-none">
-          {/* Fotka nad kartou — len desktop */}
+      ponuky.map((ponuka, poradie) => (
+        <div class:list={['grid overflow-hidden rounded-[1.875rem] md:grid-cols-2', kartaFarby[ponuka.farbaKarty]]}>
+          {/* Texty vľavo */}
+          <div class="flex flex-col items-start px-[1.5rem] py-[2rem] md:px-[3rem] md:py-[2.75rem]">
+            <div class="flex items-center gap-[1rem]">
+              <img src={ponuka.ikona} alt="" width="56" height="56" class="h-[3.5rem] w-[3.5rem]" />
+              <h2 class="font-heading text-[1.75rem] leading-none font-bold text-ink md:text-[2rem]">
+                {ponuka.titulok}
+              </h2>
+            </div>
+            <p class="mt-[1.25rem] text-[0.9375rem] leading-[1.5] text-ink md:text-[1rem]" set:html={ponuka.text} />
+            <ul class="mt-[1.5rem] flex flex-col gap-[0.625rem]">
+              {ponuka.benefity.map((benefit) => (
+                <li class="flex items-start gap-[0.625rem] text-[0.9375rem] leading-[1.4] text-ink md:text-[1rem]">
+                  <svg
+                    class="mt-[0.125rem] h-[1.125rem] w-[1.125rem] shrink-0 text-check"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.18" />
+                    <path
+                      d="M5.5 10.5l3 3 6-7"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#kontakt"
+              data-popup-otvor
+              class="mt-[1.75rem] inline-flex h-[3.5rem] w-[12.5rem] items-center justify-center rounded-[1.6875rem] bg-brand text-[1rem] font-bold text-white transition hover:opacity-90"
+            >
+              {ponuka.cta}
+            </a>
+            <p class="mt-[1.25rem] text-[0.75rem] leading-[1.4] text-ink/70">{ponuka.poznamka}</p>
+          </div>
+          {/* Obrázok — nepárne sekcie vpravo, párne zrkadlovo vľavo (na mobile vždy pod textom) */}
           <div
-            class:list={[
-              'absolute top-0 hidden w-full bg-cream bg-fixed bg-center bg-no-repeat md:block',
-              ponuka.farbaKarty === 'light' ? 'h-[33.25rem]' : 'h-[27.6875rem] bg-contain',
-            ]}
+            class:list={['h-[14rem] bg-cover bg-center md:h-auto md:min-h-full', poradie % 2 === 1 && 'md:order-first']}
             style={`background-image: url('${ponuka.obrazok}')`}
-            aria-hidden="true"
+            role="img"
+            aria-label={ponuka.titulok}
           />
-          {/* Arch karta prekrývajúca spodok fotky */}
-          <div
-            class:list={[
-              'flex flex-col items-center rounded-t-[15.625rem] rounded-b-[1.875rem] pb-[2rem] text-center md:absolute md:top-[17.875rem] md:h-[29.8125rem] md:w-full md:pb-0',
-              kartaFarby[ponuka.farbaKarty],
-            ]}
-          >
-            <img src={ponuka.ikona} alt="" width="72" height="72" class="mt-[3rem] h-[4.5rem] w-[4.5rem] md:mt-[1.7rem]" />
-            <h2 class="mt-[1rem] font-heading text-[1.75rem] leading-none font-bold text-ink md:mt-[1.5rem] md:text-[2rem]">
-              {ponuka.titulok}
-            </h2>
-            <p
-              class="mt-[1rem] w-[17rem] text-[0.9375rem] leading-[1.4] text-ink md:mt-[1.3rem] md:w-[19rem] md:text-[1rem]"
-              set:html={ponuka.text}
-            />
-            {/* Button v karte — len desktop */}
-            <a
-              href="#kontakt"
-              data-popup-otvor
-              class="absolute bottom-[2.9rem] hidden h-[3.5rem] w-[12.5rem] items-center justify-center rounded-[1.6875rem] bg-brand text-[1rem] font-bold text-white transition hover:opacity-90 md:inline-flex"
-            >
-              {ponuka.cta}
-            </a>
-          </div>
-          {/* Button pod kartou — len mobil */}
-          <div class="mt-[1.1875rem] text-center md:hidden">
-            <a
-              href="#kontakt"
-              data-popup-otvor
-              class="inline-flex h-[3.5rem] w-[12.5rem] items-center justify-center rounded-[1.6875rem] bg-brand text-[1rem] font-bold text-white transition hover:opacity-90"
-            >
-              {ponuka.cta}
-            </a>
-          </div>
         </div>
       ))
     }

@@ -14,15 +14,17 @@
   --color-cream: #fffef5; /* krémové pozadie */
   --color-ink: #191918; /* takmer čierna — text a tmavé karty */
   --color-ink-soft: #251b04; /* copyright vo footeri */
+  --color-check: #2e9e44; /* zelená — fajočky v zozname benefitov */
   /* Zachované pre dakujeme.astro z template */
   --color-brand-dark: #191918;
   --color-pill: #f7b419;
 }
 
-/* Dekoratívny fixný SVG pattern presvitá cez polopriehľadné pozadia sekcií */
+/* Dekoratívny fixný SVG pattern presvitá cez polopriehľadné pozadia sekcií.
+   URL s base prefixom dodáva Layout.astro cez --pattern-pozadia. */
 body {
   background-color: #fff;
-  background-image: url("/images/icon_9dbd7e22.svg");
+  background-image: var(--pattern-pozadia);
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;

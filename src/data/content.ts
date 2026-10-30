@@ -12,26 +12,44 @@ export const seo = {
 
 export const hero = {
   nadpis: 'Plaťte menej za elektrinu',
-  text: 'Inštalácia fotovoltaických panelov vám zníži účty za elektrinu a zvýši hodnotu vašej nehnuteľnosti. Zabezpečíme všetko od návrhu až po inštaláciu a revíziu.',
+  podnadpis: 'vďaka vlastnej fotovoltaike',
+  text: 'Získajte fotovoltaiku na kľúč, navrhnutú podľa skutočnej spotreby vašej domácnosti. V GS Solar zabezpečíme všetko od individuálneho návrhu až po odbornú montáž a následný servis – vlastným tímom, bez subdodávateľov.',
   cta: 'Mám záujem',
   obrazok: zaklad('/images/naseprace3jpg1.webp'),
 };
 
-/** Dve arch karty — Pre domácnosti / Pre firmy */
+/** Dve sekcie pod sebou — Pre domácnosti / Pre firmy (text vľavo, obrázok vpravo) */
 export const ponuky = [
   {
     titulok: 'Pre domácnosti',
     /** Text môže obsahovať HTML (napr. <b> pre zvýraznenie súm) */
-    text: 'Znížte svoje mesačné náklady na elektrinu a staňte sa energeticky nezávislí. Využite aktuálnu zľavu <b>1 000 €</b> na inštaláciu fotovoltaických panelov. Kompletné riešenie na mieru od návrhu až po revíznu správu.',
+    text: 'Vyrábajte si vlastnú elektrinu, znížte závislosť od dodávateľov energie a ušetrite na mesačných účtoch. Vďaka štátnemu príspevku až do <b>1 150 €</b>* a možnosti financovania na splátky môže byť fotovoltaika pre vašu domácnosť ešte výhodnejšia.',
+    benefity: [
+      'Štátny príspevok až do 1 150 €*',
+      'Návrh podľa reálnej spotreby',
+      'Možnosť financovania na splátky',
+      'Inteligentný hybridný menič',
+      'Záručný aj pozáručný servis',
+      'Cenová ponuka do 24 hodín zdarma',
+    ],
     cta: 'Mám záujem',
+    poznamka: '* Výška príspevku závisí od splnenia podmienok programu Zelená domácnostiam',
     ikona: zaklad('/images/icon_71a58e7f.svg'),
     obrazok: zaklad('/images/WhatsAppImage20240510at06573810.jpeg'),
     farbaKarty: 'light' as const,
   },
   {
     titulok: 'Pre firmy',
-    text: 'Využite štátne dotácie pre mikro, malé a stredné podniky až do výšky <b>50 000 €</b>. Pomôžeme vám s celým procesom – od návrhu projektu, cez administratívu až po realizáciu a revíznu správu.',
+    text: 'Znížte prevádzkové náklady svojej firmy a využívajte vlastnú elektrinu priamo vo vašej prevádzke. S fotovoltaikou môžete dlhodobo optimalizovať výdavky na energie a pri splnení podmienok získať štátny príspevok až do <b>50 000 €</b>* z programu Zelená podnikom.',
+    benefity: [
+      'Štátny príspevok až do 50 000 €*',
+      'Riešenia pre malé a stredné podniky',
+      'Kvalitné a overené komponenty',
+      'Záručný aj pozáručný servis',
+      'Cenová ponuka zdarma',
+    ],
     cta: 'Mám záujem',
+    poznamka: '* Výška príspevku závisí od splnenia podmienok a dostupnosti príslušnej etapy programu Zelená podnikom',
     ikona: zaklad('/images/icon_6d4af6ed.svg'),
     obrazok: zaklad('/images/WhatsAppImage20240510at065834101.jpeg'),
     farbaKarty: 'pale' as const,

@@ -1,8 +1,12 @@
 ---
 import { hero } from '../data/content';
+import { zaklad } from '../data/url';
 ---
 
-<section class="bg-cream/60 md:bg-transparent md:bg-[url('/images/icon_a3fbd219.svg')] md:bg-top md:bg-no-repeat">
+<section
+  class="bg-cream/60 md:bg-transparent md:bg-[image:var(--hero-pozadie)] md:bg-top md:bg-no-repeat md:pb-[5rem]"
+  style={`--hero-pozadie: url('${zaklad('/images/icon_a3fbd219.svg')}')`}
+>
   <div class="relative mx-auto max-w-[75rem] md:h-[43.8125rem]">
     <!-- Žltý štvrťkruh vykúkajúci spod fotky vľavo dole -->
     <div
@@ -22,6 +26,9 @@ import { hero } from '../data/content';
       <h1 class="font-heading text-[2rem] leading-none font-bold text-ink md:text-[4.3125rem]">
         {hero.nadpis}
       </h1>
+      <p class="font-heading mt-[0.75rem] text-[1.25rem] leading-none font-bold text-ink md:mt-[1rem] md:text-[1.75rem]">
+        {hero.podnadpis}
+      </p>
       <p class="mt-[2.25rem] text-[1rem] leading-[1.4] font-light text-ink md:mt-[2.4375rem] md:text-[1.125rem]">
         {hero.text}
       </p>

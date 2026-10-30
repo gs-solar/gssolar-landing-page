@@ -61,7 +61,10 @@ const ogImage = new URL(site.ogImage.src, Astro.site);
     }
     <!-- TRACKING: ďalšie meracie kódy (Meta Pixel / GA4) patria sem -->
   </head>
-  <body class="font-body text-neutral-900 antialiased">
+  <body
+    class="font-body text-neutral-900 antialiased"
+    style={`--pattern-pozadia: url('${zaklad('/images/icon_9dbd7e22.svg')}')`}
+  >
     {
       site.gtmId && (
         <noscript>
