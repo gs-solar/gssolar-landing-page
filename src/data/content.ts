@@ -200,6 +200,7 @@ type Pole =
       label: string;
       placeholder: string;
       moznosti: string[];
+      povinne?: boolean;
       celyRiadok?: boolean;
     }
   | {
@@ -208,6 +209,8 @@ type Pole =
       name: string;
       label: string;
       moznosti: string[];
+      /** Musí byť zaškrtnutá aspoň jedna možnosť */
+      povinne?: boolean;
     };
 
 export const formular = {
@@ -228,6 +231,7 @@ export const formular = {
       name: 'rocna-spotreba',
       label: 'Aká je vaša približná ročná spotreba elektriny v kWh?',
       placeholder: 'Vyberte z možností',
+      povinne: true,
       moznosti: [
         'Do 4 000 kWh (mesačne 60 €)',
         '4 000 – 6 000 kWh (mesačne 60 – 90 €)',
@@ -240,12 +244,14 @@ export const formular = {
       name: 'rozpocet',
       label: 'Aký je váš rozpočet na inštaláciu fotovoltaiky?',
       placeholder: 'Vyberte z možností',
+      povinne: true,
       moznosti: ['Do 5 000 €', '5 000 – 7 000 €', '7 000 – 10 000 €', 'Viac ako 10 000 €'],
     },
     {
       typ: 'checkboxy',
       name: 'vyuzitie-energie',
       label: 'Aké je vaše súčasné využitie elektrickej energie?',
+      povinne: true,
       moznosti: [
         'Varenie',
         'Vykurovanie',
@@ -262,6 +268,7 @@ export const formular = {
       name: 'zvysenie-spotreby',
       label: 'Plánujete v budúcnosti zvýšiť spotrebu elektriny novým využitím?',
       placeholder: 'Vyberte možnosť',
+      povinne: true,
       moznosti: ['Áno', 'Nie'],
     },
     {
@@ -269,9 +276,10 @@ export const formular = {
       name: 'nacenenie-baterie',
       label: 'Máte záujem o nacenenie batérie?',
       placeholder: 'Vyberte možnosť',
+      povinne: true,
       moznosti: ['Áno', 'Nie'],
     },
-    { typ: 'text', name: 'adresa-instalacie', label: 'Aká je adresa inštalácie?', celyRiadok: true },
+    { typ: 'text', name: 'adresa-instalacie', label: 'Aká je adresa inštalácie?', povinne: true, celyRiadok: true },
   ] satisfies Pole[],
   gdpr: {
     text: 'Súhlasím so spracovaním osobných údajov',
