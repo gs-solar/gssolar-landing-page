@@ -201,6 +201,13 @@ type Pole =
       placeholder: string;
       moznosti: string[];
       celyRiadok?: boolean;
+    }
+  | {
+      /** Skupina zaškrtávacích políčok — dá sa vybrať viac možností naraz */
+      typ: 'checkboxy';
+      name: string;
+      label: string;
+      moznosti: string[];
     };
 
 export const formular = {
@@ -212,46 +219,54 @@ export const formular = {
       label: 'Meno a priezvisko',
       placeholder: 'Meno a priezvisko',
       povinne: true,
+      celyRiadok: true,
     },
     { typ: 'email', name: 'email', label: 'Email', placeholder: 'Email', povinne: true },
     { typ: 'tel', name: 'telefon', label: 'Telefón', placeholder: 'Telefón', povinne: true },
     {
       typ: 'select',
-      name: 'typ-strechy',
-      label: 'Aký typ strechy/krytiny máte?',
-      placeholder: 'Vyberte z možností',
-      moznosti: ['Trapézový plech', 'Škridla', 'Falcovaný plech', 'Fatrafol / gumoasfalt', 'Iné'],
-    },
-    {
-      typ: 'select',
       name: 'rocna-spotreba',
-      label: 'Aká je vaša ročná spotreba v KWh?',
+      label: 'Aká je vaša ročná spotreba v kWh?',
       placeholder: 'Vyberte z možností',
       moznosti: ['Do 3 000 kWh', '3 000 – 5 000 kWh', '5 000 – 10 000 kWh', 'Viac ako 10 000 kWh', 'Neviem'],
     },
     {
       typ: 'select',
       name: 'rozpocet',
-      label: 'Aký je váš rozpočet na inštaláciu solárnych panelov?',
+      label: 'Aký je váš rozpočet na inštaláciu fotovoltaiky?',
       placeholder: 'Vyberte z možností',
       moznosti: ['Do 5 000 €', '5 000 – 10 000 €', '10 000 – 15 000 €', 'Viac ako 15 000 €', 'Neviem'],
     },
     {
-      typ: 'select',
-      name: 'osoba-firma',
-      label: 'Hľadáte ponuku ako súkromná osoba alebo firma?',
-      placeholder: 'Vyberte možnosť',
-      moznosti: ['Súkromná osoba', 'Firma'],
+      typ: 'checkboxy',
+      name: 'vyuzitie-energie',
+      label: 'Aké je vaše súčasné využitie elektrickej energie?',
+      moznosti: [
+        'Varenie',
+        'Vykurovanie',
+        'Svietenie',
+        'Ohrev vody',
+        'Spotrebiče',
+        'Tepelné čerpadlo',
+        'Klíma',
+        'Nabíjanie elektromobilu',
+      ],
     },
     {
       typ: 'select',
-      name: 'financovanie',
-      label: 'Máte záujem o financovanie nákupu solárnych panelov na splátky?',
-      placeholder: 'Možné len pre súkromné osoby',
+      name: 'zvysenie-spotreby',
+      label: 'Plánujete v budúcnosti zvýšiť spotrebu elektriny novým využitím?',
+      placeholder: 'Vyberte možnosť',
       moznosti: ['Áno', 'Nie'],
     },
-    { typ: 'text', name: 'lokalita', label: 'Aká je vaša lokalita (mesto alebo obec)?', celyRiadok: true },
-    { typ: 'textarea', name: 'otazky', label: 'Máte nejaké otázky?', celyRiadok: true },
+    {
+      typ: 'select',
+      name: 'nacenenie-baterie',
+      label: 'Máte záujem o nacenenie batérie?',
+      placeholder: 'Vyberte možnosť',
+      moznosti: ['Áno', 'Nie'],
+    },
+    { typ: 'text', name: 'adresa-instalacie', label: 'Aká je adresa inštalácie?', celyRiadok: true },
   ] satisfies Pole[],
   gdpr: {
     text: 'Súhlasím so spracovaním osobných údajov',

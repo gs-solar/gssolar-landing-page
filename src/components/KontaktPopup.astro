@@ -36,29 +36,51 @@ const inputTriedy =
     </p>
 
     {
-      formular.polia.map((pole) => (
-        <label class:list={['flex flex-col', pole.celyRiadok && 'md:col-span-2']}>
-          <span class="mb-[0.375rem] grow text-[0.9375rem] font-bold text-ink">{pole.label}</span>
-          {pole.typ === 'select' ? (
-            <select name={pole.name} class:list={[inputTriedy, 'h-[2.5rem]']}>
-              <option value="">{pole.placeholder}</option>
+      formular.polia.map((pole) =>
+        pole.typ === 'checkboxy' ? (
+          <fieldset class="md:col-span-2">
+            <legend class="mb-[0.625rem] text-[0.9375rem] font-bold text-ink">
+              {pole.label}
+              <span class="font-normal text-[#666666]"> (môžete označiť viac možností)</span>
+            </legend>
+            <div class="grid grid-cols-2 gap-x-[1.25rem] gap-y-[0.625rem] md:grid-cols-4">
               {pole.moznosti.map((moznost) => (
-                <option value={moznost}>{moznost}</option>
+                <label class="flex items-center gap-[0.5rem] text-[0.9375rem] text-ink">
+                  <input
+                    type="checkbox"
+                    name={`${pole.name}[]`}
+                    value={moznost}
+                    class="h-[1.125rem] w-[1.125rem] shrink-0 accent-brand"
+                  />
+                  {moznost}
+                </label>
               ))}
-            </select>
-          ) : pole.typ === 'textarea' ? (
-            <textarea name={pole.name} rows="3" class:list={[inputTriedy, 'py-2']} />
-          ) : (
-            <input
-              type={pole.typ}
-              name={pole.name}
-              placeholder={pole.placeholder}
-              required={pole.povinne}
-              class:list={[inputTriedy, 'h-[2.5rem]']}
-            />
-          )}
-        </label>
-      ))
+            </div>
+          </fieldset>
+        ) : (
+          <label class:list={['flex flex-col', pole.celyRiadok && 'md:col-span-2']}>
+            <span class="mb-[0.375rem] grow text-[0.9375rem] font-bold text-ink">{pole.label}</span>
+            {pole.typ === 'select' ? (
+              <select name={pole.name} class:list={[inputTriedy, 'h-[2.5rem]']}>
+                <option value="">{pole.placeholder}</option>
+                {pole.moznosti.map((moznost) => (
+                  <option value={moznost}>{moznost}</option>
+                ))}
+              </select>
+            ) : pole.typ === 'textarea' ? (
+              <textarea name={pole.name} rows="3" class:list={[inputTriedy, 'py-2']} />
+            ) : (
+              <input
+                type={pole.typ}
+                name={pole.name}
+                placeholder={pole.placeholder}
+                required={pole.povinne}
+                class:list={[inputTriedy, 'h-[2.5rem]']}
+              />
+            )}
+          </label>
+        )
+      )
     }
 
     <label class="flex items-center gap-[0.625rem] md:col-span-2">
