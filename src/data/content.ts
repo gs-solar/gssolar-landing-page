@@ -226,16 +226,21 @@ export const formular = {
     {
       typ: 'select',
       name: 'rocna-spotreba',
-      label: 'Aká je vaša ročná spotreba v kWh?',
+      label: 'Aká je vaša približná ročná spotreba elektriny v kWh?',
       placeholder: 'Vyberte z možností',
-      moznosti: ['Do 3 000 kWh', '3 000 – 5 000 kWh', '5 000 – 10 000 kWh', 'Viac ako 10 000 kWh', 'Neviem'],
+      moznosti: [
+        'Do 4 000 kWh (mesačne 60 €)',
+        '4 000 – 6 000 kWh (mesačne 60 – 90 €)',
+        '6 000 – 8 000 kWh (mesačne 90 – 120 €)',
+        '8 000 kWh a viac (mesačne nad 120 €)',
+      ],
     },
     {
       typ: 'select',
       name: 'rozpocet',
       label: 'Aký je váš rozpočet na inštaláciu fotovoltaiky?',
       placeholder: 'Vyberte z možností',
-      moznosti: ['Do 5 000 €', '5 000 – 10 000 €', '10 000 – 15 000 €', 'Viac ako 15 000 €', 'Neviem'],
+      moznosti: ['Do 5 000 €', '5 000 – 7 000 €', '7 000 – 10 000 €', 'Viac ako 10 000 €'],
     },
     {
       typ: 'checkboxy',
